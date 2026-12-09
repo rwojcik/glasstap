@@ -19,7 +19,7 @@ public actor TouchDriver {
         let descriptor: [UInt8]
     }
 
-    private struct Session {
+    struct Session: Sendable {
         let key: UInt
         let slotCount: Int
         var pipeline: TouchPipeline
@@ -37,24 +37,20 @@ public actor TouchDriver {
     private let stateContinuation: AsyncStream<DeviceState>.Continuation
     private let queue = DispatchSerialQueue(label: "io.github.rwojcik.glasstap.hid", qos: .userInteractive)
     private let logger = Logger(subsystem: "io.github.rwojcik.glasstap", category: "driver")
-    private let usbVendor: Int
-    private let usbProduct: Int
 
     private var manager: IOHIDManager?
-    private var session: Session?
+    private(set) var session: Session?
     private var target: TargetDisplay?
     private var settings = GestureSettings()
     private var sink = EventSink()
     private var ticker: (any DispatchSourceTimer)?
     private var retryCount = 0
     private var wantsToRun = false
-    private var state = DeviceState.stopped
+    private(set) var state = DeviceState.stopped
 
     public nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
 
-    public init(usbVendor: Int = M14tGen2.usbVendor, usbProduct: Int = M14tGen2.usbProduct) {
-        self.usbVendor = usbVendor
-        self.usbProduct = usbProduct
+    public init() {
         (states, stateContinuation) = AsyncStream.makeStream(bufferingPolicy: .bufferingNewest(1))
     }
 
@@ -107,8 +103,8 @@ public actor TouchDriver {
     private func openManager() {
         let manager = IOHIDManagerCreate(kCFAllocatorDefault, IOOptionBits(kIOHIDOptionsTypeNone))
         IOHIDManagerSetDeviceMatching(manager, [
-            kIOHIDVendorIDKey: usbVendor,
-            kIOHIDProductIDKey: usbProduct
+            kIOHIDVendorIDKey: M14tGen2.usbVendor,
+            kIOHIDProductIDKey: M14tGen2.usbProduct
         ] as CFDictionary)
 
         let context = Unmanaged.passUnretained(self).toOpaque()
@@ -129,7 +125,7 @@ public actor TouchDriver {
             guard let context, let sender, result == kIOReturnSuccess else { return }
             let driver = Unmanaged<TouchDriver>.fromOpaque(context).takeUnretainedValue()
             let bytes = Array(UnsafeBufferPointer(start: report, count: length))
-            let key = UInt(bitPattern: sender)
+            let key = TouchDriver.key(for: sender)
             driver.assumeIsolated { $0.receive(bytes, from: key, timestamp: timestamp) }
         }, context)
 
@@ -152,9 +148,7 @@ public actor TouchDriver {
     }
 
     private func closeManager() {
-        endGestures()
-        session = nil
-        updateTicker()
+        dropSession()
         guard let manager else { return }
         self.manager = nil
         IOHIDManagerClose(manager, IOOptionBits(kIOHIDOptionsTypeNone))
@@ -198,13 +192,17 @@ public actor TouchDriver {
 
     private func disconnect(_ key: UInt) {
         guard session == nil || session?.key == key else { return }
-        endGestures()
-        session = nil
-        updateTicker()
+        dropSession()
         update(.waitingForDevice)
     }
 
-    private func receive(_ bytes: [UInt8], from key: UInt, timestamp: UInt64) {
+    private func dropSession() {
+        perform(session?.pipeline.endSession() ?? [])
+        session = nil
+        updateTicker()
+    }
+
+    func receive(_ bytes: [UInt8], from key: UInt, timestamp: UInt64) {
         guard session?.key == key,
               let actions = session?.pipeline.process(report: bytes, at: Double(timestamp) * Self.secondsPerTick)
         else { return }
@@ -248,7 +246,11 @@ public actor TouchDriver {
         stateContinuation.yield(newState)
     }
 
-    private static func key(for device: IOHIDDevice) -> UInt {
-        UInt(bitPattern: Unmanaged.passUnretained(device).toOpaque())
+    static func key(for device: IOHIDDevice) -> UInt {
+        key(for: Unmanaged.passUnretained(device).toOpaque())
+    }
+
+    static func key(for device: UnsafeMutableRawPointer) -> UInt {
+        UInt(bitPattern: device)
     }
 }

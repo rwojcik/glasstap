@@ -39,11 +39,12 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
-        let permissions = Permissions.current
+        let status = currentStatus()
+        let permissions = status.permissions
 
-        let status = label(statusText(permissions))
-        status.subtitle = statusHint
-        menu.addItem(status)
+        let header = label(status.text)
+        header.subtitle = status.hint
+        menu.addItem(header)
         if !permissions.inputMonitoring {
             menu.addItem(action("Allow Input Monitoring…", #selector(openInputMonitoring)))
         }
@@ -134,57 +135,20 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    private var isWorking: Bool {
-        preferences.isEnabled && deviceState == .active && display.target != nil && Permissions.current.allGranted
-    }
-
-    private var needsAttention: Bool {
-        if !Permissions.current.allGranted { return true }
-        if !preferences.isEnabled { return false }
-        switch deviceState {
-        case .openFailed, .unsupportedDevice, .needsInputMonitoring: return true
-        case .stopped, .waitingForDevice: return false
-        case .active:
-            if case .ambiguous = display { return true }
-            return false
-        }
+    private func currentStatus() -> MenuStatus {
+        MenuStatus(
+            permissions: Permissions.current,
+            isEnabled: preferences.isEnabled,
+            deviceState: deviceState,
+            display: display
+        )
     }
 
     private func updateIcon() {
-        let name = isWorking ? "hand.tap.fill" : needsAttention ? "exclamationmark.triangle" : "hand.tap"
-        let description = "GlassTap: \(statusText(Permissions.current))"
-        statusItem.button?.image = NSImage(systemSymbolName: name, accessibilityDescription: description)
-        statusItem.button?.appearsDisabled = !isWorking && !needsAttention
-    }
-
-    private func statusText(_ permissions: Permissions) -> String {
-        if !permissions.allGranted { return "Missing permissions" }
-        if !preferences.isEnabled { return "Touch is off" }
-        switch deviceState {
-        case .stopped: return "Stopped"
-        case .needsInputMonitoring: return "Missing permissions"
-        case .waitingForDevice: return "Waiting for the M14t"
-        case .openFailed(let code): return "Can’t open the touch sensor (0x\(String(code, radix: 16)))"
-        case .unsupportedDevice: return "The touch sensor uses an unknown data format"
-        case .active: break
-        }
-        switch display {
-        case .found: return "Touch is working"
-        case .missing: return "Sensor connected, no picture on the M14t"
-        case .ambiguous(let count): return "\(count) M14t displays connected, only one is supported"
-        }
-    }
-
-    private var statusHint: String? {
-        guard Permissions.current.allGranted, preferences.isEnabled else { return nil }
-        switch deviceState {
-        case .waitingForDevice: return "Connect it, or wake its display"
-        case .openFailed: return "Retrying. Reconnecting the cable may help."
-        case .unsupportedDevice: return "Please report it with Report a Problem below"
-        case .stopped, .needsInputMonitoring, .active: break
-        }
-        if case .ambiguous = display { return "Disconnect all but one to use touch" }
-        return nil
+        let status = currentStatus()
+        let description = "GlassTap: \(status.text)"
+        statusItem.button?.image = NSImage(systemSymbolName: status.symbolName, accessibilityDescription: description)
+        statusItem.button?.appearsDisabled = !status.isWorking && !status.needsAttention
     }
 
     @objc private func toggleEnabled() {
@@ -261,7 +225,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let body = """
         App version: \(version) (\(build))
         macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)
-        Menu status: \(statusText(Permissions.current))
+        Menu status: \(currentStatus().text)
 
         What happened:
         """

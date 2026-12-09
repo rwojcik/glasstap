@@ -78,10 +78,7 @@ public struct CoordinateMapper: Equatable, Sendable {
         let bounds = geometry.bounds
         let point = bounds.point(atNormalized: content(fromRawGlass: raw))
         let pixel = 1 / geometry.pixelsPerPoint
-        return Vec2(
-            clamp(point.x, bounds.minX, bounds.maxX - pixel),
-            clamp(point.y, bounds.minY, bounds.maxY - pixel)
-        )
+        return clamp(point, to: Rect(x: bounds.minX, y: bounds.minY, width: bounds.width - pixel, height: bounds.height - pixel))
     }
 
     public func calibratedGlass(fromContent content: Vec2) -> Vec2 {

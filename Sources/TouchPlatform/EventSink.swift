@@ -4,8 +4,6 @@ import TouchCore
 
 struct EventSink {
     private static let marker: Int64 = 0x4D31_3454
-    private static let scrollPhases: [GesturePhase: Int64] = [.began: 1, .changed: 2, .ended: 4, .cancelled: 8]
-    private static let momentumPhases: [GesturePhase: Int64] = [.began: 1, .changed: 2, .ended: 3, .cancelled: 3]
 
     private let source = CGEventSource(stateID: .hidSystemState)
     private var scrollPoint = CGPoint.zero
@@ -18,14 +16,10 @@ struct EventSink {
         case .click(let position, let button, let count):
             let point = CGPoint(position)
             guard Self.isPoint(point, on: display) else { return }
+            let events = Self.clickEvents(for: button)
             postMouse(.mouseMoved, at: point)
-            if button == .left {
-                postMouse(.leftMouseDown, at: point, clickCount: count)
-                postMouse(.leftMouseUp, at: point, clickCount: count)
-            } else {
-                postMouse(.rightMouseDown, at: point, button: .right, clickCount: count)
-                postMouse(.rightMouseUp, at: point, button: .right, clickCount: count)
-            }
+            postMouse(events.down, at: point, button: events.button, clickCount: count)
+            postMouse(events.up, at: point, button: events.button, clickCount: count)
 
         case .buttonDown(let position):
             let point = CGPoint(position)
@@ -54,11 +48,11 @@ struct EventSink {
                 postMouse(.mouseMoved, at: point)
             }
             guard isScrolling else { return }
-            postScroll(translation, field: .scrollWheelEventScrollPhase, phase: Self.scrollPhases[phase])
+            postScroll(translation, field: .scrollWheelEventScrollPhase, phase: Self.scrollPhase(phase))
 
         case .momentum(let translation, let phase):
             guard isScrolling else { return }
-            postScroll(translation, field: .scrollWheelEventMomentumPhase, phase: Self.momentumPhases[phase])
+            postScroll(translation, field: .scrollWheelEventMomentumPhase, phase: Self.momentumPhase(phase))
 
         case .magnify:
             break
@@ -78,11 +72,11 @@ struct EventSink {
         event.post(tap: .cghidEventTap)
     }
 
-    private mutating func postScroll(_ translation: Vec2, field: CGEventField, phase: Int64?) {
+    private mutating func postScroll(_ translation: Vec2, field: CGEventField, phase: Int64) {
         let total = translation + scrollRemainder
         let whole = Vec2(total.x.rounded(.towardZero), total.y.rounded(.towardZero))
         scrollRemainder = total - whole
-        guard let phase, let event = CGEvent(
+        guard let event = CGEvent(
             scrollWheelEvent2Source: source,
             units: .pixel,
             wheelCount: 2,
@@ -97,11 +91,32 @@ struct EventSink {
         event.post(tap: .cghidEventTap)
     }
 
-    private static func isPoint(_ point: CGPoint, on display: CGDirectDisplayID) -> Bool {
-        var ids = [CGDirectDisplayID](repeating: 0, count: 8)
-        var count: UInt32 = 0
-        guard CGGetDisplaysWithPoint(point, UInt32(ids.count), &ids, &count) == .success else { return false }
-        return ids.prefix(Int(count)).contains(display)
+    static func isPoint(_ point: CGPoint, on display: CGDirectDisplayID) -> Bool {
+        CGDisplayBounds(display).contains(point)
+    }
+
+    static func clickEvents(for button: PointerButton) -> (down: CGEventType, up: CGEventType, button: CGMouseButton) {
+        switch button {
+        case .left: (.leftMouseDown, .leftMouseUp, .left)
+        case .right: (.rightMouseDown, .rightMouseUp, .right)
+        }
+    }
+
+    static func scrollPhase(_ phase: GesturePhase) -> Int64 {
+        switch phase {
+        case .began: 1
+        case .changed: 2
+        case .ended: 4
+        case .cancelled: 8
+        }
+    }
+
+    static func momentumPhase(_ phase: GesturePhase) -> Int64 {
+        switch phase {
+        case .began: 1
+        case .changed: 2
+        case .ended, .cancelled: 3
+        }
     }
 }
 

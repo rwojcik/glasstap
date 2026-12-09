@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Vec2: Equatable, Hashable, Sendable, CustomStringConvertible {
+public struct Vec2: Equatable, Hashable, Sendable, Codable, CustomStringConvertible {
     public var x: Double
     public var y: Double
 
@@ -87,4 +87,10 @@ public func clamp(_ value: Double, _ lower: Double, _ upper: Double) -> Double {
 
 public func clamp(_ p: Vec2, to rect: Rect) -> Vec2 {
     Vec2(clamp(p.x, rect.minX, rect.maxX), clamp(p.y, rect.minY, rect.maxY))
+}
+
+extension Collection {
+    func mean(_ value: (Element) -> Vec2) -> Vec2 {
+        reduce(.zero) { $0 + value($1) } / Double(count)
+    }
 }

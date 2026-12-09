@@ -127,14 +127,11 @@ public struct GestureEngine: Sendable {
         guard !samples.isEmpty else { return [] }
         var actions: [GestureAction] = []
 
-        let known = Set(fingers.map(\.id))
-        if samples.contains(where: { $0.phase == .cancelled && known.contains($0.id) }) {
+        let isCancelled = { (finger: Finger) in samples.contains { $0.phase == .cancelled && $0.id == finger.id } }
+        if fingers.contains(where: isCancelled) {
             actions += interrupt()
-            fingers.removeAll { finger in
-                samples.contains { $0.id == finger.id && ($0.phase == .cancelled || $0.phase == .ended) }
-            }
+            fingers.removeAll(where: isCancelled)
             state = fingers.isEmpty ? .idle : .blocked
-            return actions
         }
 
         for index in fingers.indices {
@@ -386,17 +383,9 @@ public struct GestureEngine: Sendable {
         return recent.dropFirst().map(\.translation).reduce(.zero, +) / (last.time - first.time)
     }
 
-    private var meanScreenDelta: Vec2 {
-        fingers.map(\.screenDelta).reduce(.zero, +) / Double(fingers.count)
-    }
-
-    private var centroidMM: Vec2 {
-        fingers.map(\.mm).reduce(.zero, +) / Double(fingers.count)
-    }
-
-    private var centroidScreen: Vec2 {
-        fingers.map(\.screen).reduce(.zero, +) / Double(fingers.count)
-    }
+    private var meanScreenDelta: Vec2 { fingers.mean(\.screenDelta) }
+    private var centroidMM: Vec2 { fingers.mean(\.mm) }
+    private var centroidScreen: Vec2 { fingers.mean(\.screen) }
 
     private var spreadMM: Double {
         fingers.count == 2 ? fingers[0].mm.distance(to: fingers[1].mm) : 0

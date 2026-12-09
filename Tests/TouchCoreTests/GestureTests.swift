@@ -119,7 +119,7 @@ private func momentumSteps(_ actions: [GestureAction]) -> [(translation: Vec2, p
         #expect(actions.first == .buttonDown(at: Vec2(40, 40)))
         guard case .buttonUp(let end) = actions.last else { Issue.record("missing buttonUp"); return }
         #expect(end.distance(to: Vec2(120, 40)) < 1e-6)
-        #expect(actions.filter { if case .buttonUp = $0 { true } else { false } }.count == 1)
+        #expect(actions.filter { $0.isButtonUp }.count == 1)
         #expect(scrolls(actions).isEmpty)
     }
 
@@ -130,7 +130,7 @@ private func momentumSteps(_ actions: [GestureAction]) -> [(translation: Vec2, p
         actions += hand.up(1)
         #expect(scrolls(actions).first?.phase == .began)
         #expect(scrolls(actions).last?.phase == .ended)
-        #expect(!actions.contains { if case .buttonDown = $0 { true } else { false } })
+        #expect(!actions.contains { $0.isButtonDown })
     }
 
     @Test func flickScrollsWithMomentumThatStops() {

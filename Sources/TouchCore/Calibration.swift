@@ -1,20 +1,13 @@
 import Foundation
 
 public struct CalibrationSample: Equatable, Sendable, Codable {
-    public var measuredX: Double
-    public var measuredY: Double
-    public var targetX: Double
-    public var targetY: Double
+    public var measured: Vec2
+    public var target: Vec2
 
     public init(measured: Vec2, target: Vec2) {
-        measuredX = measured.x
-        measuredY = measured.y
-        targetX = target.x
-        targetY = target.y
+        self.measured = measured
+        self.target = target
     }
-
-    public var measured: Vec2 { Vec2(measuredX, measuredY) }
-    public var target: Vec2 { Vec2(targetX, targetY) }
 }
 
 public struct CalibrationFit: Equatable, Sendable {
@@ -33,8 +26,8 @@ public struct CalibrationFit: Equatable, Sendable {
     public init?(samples: [CalibrationSample], glassSizeMM: Vec2) {
         guard samples.count >= 3 else { return nil }
         let count = Double(samples.count)
-        let measuredMean = samples.map(\.measured).reduce(.zero, +) / count
-        let targetMean = samples.map(\.target).reduce(.zero, +) / count
+        let measuredMean = samples.mean(\.measured)
+        let targetMean = samples.mean(\.target)
 
         var xx = 0.0, xy = 0.0, yy = 0.0
         var xu = 0.0, yu = 0.0, xv = 0.0, yv = 0.0

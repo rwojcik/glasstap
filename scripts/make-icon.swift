@@ -83,7 +83,6 @@ func drawIcon(in context: CGContext) {
     context.setFillColor(color(0x23272B, 0.5))
     context.fillEllipse(in: circle(62))
     context.setStrokeColor(color(0xFFFFFF, 0.95))
-    context.setLineWidth(9)
     context.strokeEllipse(in: circle(62))
     context.restoreGState()
 }

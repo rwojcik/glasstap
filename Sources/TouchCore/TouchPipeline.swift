@@ -14,11 +14,11 @@ public struct TouchPipeline: Sendable {
         fallbackGlassSizeMM: Vec2,
         calibration: AffineTransform2D = .identity,
         settings: GestureSettings = GestureSettings(),
-        contactTimeout: Double = 0.15
+        tracker: ContactTracker = ContactTracker()
     ) {
         decoder = ReportDecoder(layout: layout)
         glassSizeMM = layout.physicalSizeMM ?? fallbackGlassSizeMM
-        tracker = ContactTracker(timeout: contactTimeout)
+        self.tracker = tracker
         engine = GestureEngine(settings: settings)
         self.calibration = calibration
     }
@@ -63,17 +63,13 @@ public struct TouchPipeline: Sendable {
 
     private mutating func dispatch(_ events: [ContactEvent], at time: Double) -> [GestureAction] {
         guard let mapper else { return [] }
-        let cancelled = events.filter { $0.phase == .cancelled }
-        let remaining = events.filter { $0.phase != .cancelled }
-        return [cancelled, remaining].flatMap { group in
-            engine.process(group.map { event in
-                TouchSample(
-                    id: event.id,
-                    phase: event.phase,
-                    mm: mapper.calibration.apply(event.glass).scaled(by: glassSizeMM),
-                    screen: mapper.screen(fromRawGlass: event.glass)
-                )
-            }, at: time)
-        }
+        return engine.process(events.map { event in
+            TouchSample(
+                id: event.id,
+                phase: event.phase,
+                mm: mapper.calibration.apply(event.glass).scaled(by: glassSizeMM),
+                screen: mapper.screen(fromRawGlass: event.glass)
+            )
+        }, at: time)
     }
 }

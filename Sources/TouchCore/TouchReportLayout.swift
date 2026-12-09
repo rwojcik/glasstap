@@ -46,8 +46,8 @@ public struct TouchReportLayout: Equatable, Sendable {
 
         reportID = best.reportID
         slots = best.slots
-        contactCount = inputs.first { $0.usage == .contactCount && (1...32).contains($0.bitSize) }
-        scanTime = inputs.first { $0.usage == .scanTime && (1...32).contains($0.bitSize) }
+        contactCount = inputs.first { $0.usage == .contactCount && $0.isDecodable }
+        scanTime = inputs.first { $0.usage == .scanTime && $0.isDecodable }
         contactCountMaximum = applicationFields.first { $0.kind == .feature && $0.usage == .contactCountMaximum }
 
         var used = best.slots.flatMap { [$0.tipSwitch, $0.contactID, $0.x, $0.y] + ($0.confidence.map { [$0] } ?? []) }
@@ -71,12 +71,12 @@ public struct TouchReportLayout: Equatable, Sendable {
                   let id = fields.first(where: { $0.usage == .contactID }),
                   let x = fields.first(where: { $0.usage == .x }),
                   let y = fields.first(where: { $0.usage == .y }),
-                  [tip, id, x, y].allSatisfy({ $0.reportID == tip.reportID && (1...32).contains($0.bitSize) })
+                  [tip, id, x, y].allSatisfy({ $0.reportID == tip.reportID && $0.isDecodable })
             else { continue }
 
             let slot = Slot(
                 tipSwitch: tip,
-                confidence: fields.first { $0.usage == .confidence && (1...32).contains($0.bitSize) },
+                confidence: fields.first { $0.usage == .confidence && $0.isDecodable },
                 contactID: id,
                 x: x,
                 y: y

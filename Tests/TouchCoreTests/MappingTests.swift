@@ -104,7 +104,7 @@ import Testing
 
     @Test func flagsOutlier() throws {
         var data = samples(noiseMM: 0)
-        data[4].measuredX += 8 / Self.glass.x
+        data[4].measured.x += 8 / Self.glass.x
         let fit = try #require(CalibrationFit(samples: data, glassSizeMM: Self.glass))
         #expect(!fit.isAcceptable)
         #expect(fit.residualsMM.firstIndex(of: fit.maxResidualMM) == 4)

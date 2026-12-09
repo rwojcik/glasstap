@@ -12,6 +12,8 @@ let package = Package(
         .target(name: "TouchCore"),
         .target(name: "TouchPlatform", dependencies: ["TouchCore"]),
         .executableTarget(name: "GlassTap", dependencies: ["TouchCore", "TouchPlatform"]),
-        .testTarget(name: "TouchCoreTests", dependencies: ["TouchCore"])
+        .testTarget(name: "TouchCoreTests", dependencies: ["TouchCore"]),
+        .testTarget(name: "TouchPlatformTests", dependencies: ["TouchCore", "TouchPlatform"]),
+        .testTarget(name: "GlassTapTests", dependencies: ["GlassTap", "TouchPlatform"])
     ]
 )

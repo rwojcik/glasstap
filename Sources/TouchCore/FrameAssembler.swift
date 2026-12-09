@@ -28,11 +28,9 @@ public struct FrameAssembler: Sendable {
         }
 
         guard var current = pending else { return nil }
+        pending = nil
         current.contacts += report.slots.prefix(current.expected - current.contacts.count)
-        if current.contacts.count >= current.expected {
-            pending = nil
-            return current.contacts
-        }
+        if current.contacts.count >= current.expected { return current.contacts }
         pending = current
         return nil
     }

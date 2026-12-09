@@ -21,9 +21,6 @@ import Testing
         return actions
     }
 
-    private func isButtonUp(_ action: GestureAction) -> Bool {
-        if case .buttonUp = action { true } else { false }
-    }
 
     @Test func tapInGlassCentreClicksDisplayCentre() throws {
         var pipeline = try makePipeline()
@@ -71,17 +68,17 @@ import Testing
 
     @Test func unpluggingDuringDragReleasesButtonAndSessionRecovers() throws {
         var pipeline = try makePipeline()
-        #expect(startDrag(&pipeline).contains { if case .buttonDown = $0 { true } else { false } })
-        #expect(pipeline.endSession().filter(isButtonUp).count == 1)
+        #expect(startDrag(&pipeline).contains { $0.isButtonDown })
+        #expect(pipeline.endSession().filter { $0.isButtonUp }.count == 1)
         #expect(pipeline.endSession().isEmpty)
-        #expect(startDrag(&pipeline).contains { if case .buttonDown = $0 { true } else { false } })
+        #expect(startDrag(&pipeline).contains { $0.isButtonDown })
     }
 
     @Test func silenceDuringDragReleasesButton() throws {
         var pipeline = try makePipeline()
         _ = startDrag(&pipeline)
         #expect(pipeline.needsTicks)
-        #expect(pipeline.tick(at: 80 * 0.008 + 0.2).filter(isButtonUp).count == 1)
+        #expect(pipeline.tick(at: 80 * 0.008 + 0.2).filter { $0.isButtonUp }.count == 1)
         #expect(!pipeline.needsTicks)
     }
 
@@ -89,7 +86,7 @@ import Testing
         var pipeline = try makePipeline()
         _ = startDrag(&pipeline)
         #expect(pipeline.setGeometry(Self.geometry).isEmpty)
-        #expect(pipeline.setGeometry(nil).filter(isButtonUp).count == 1)
+        #expect(pipeline.setGeometry(nil).filter { $0.isButtonUp }.count == 1)
         #expect(pipeline.isSuspended)
         #expect(startDrag(&pipeline).isEmpty)
     }

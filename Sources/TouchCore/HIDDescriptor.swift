@@ -56,6 +56,8 @@ public struct HIDField: Equatable, Sendable {
     public let unitExponent: Int
     public let collections: [Int]
 
+    public var isDecodable: Bool { (1...32).contains(bitSize) }
+
     public var millimetersPerPhysicalUnit: Double? {
         let centimetersPerUnit: Double
         switch unit {

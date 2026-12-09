@@ -58,3 +58,13 @@ enum Fixtures {
         return bytes
     }
 }
+
+extension GestureAction {
+    var isButtonDown: Bool {
+        if case .buttonDown = self { true } else { false }
+    }
+
+    var isButtonUp: Bool {
+        if case .buttonUp = self { true } else { false }
+    }
+}
