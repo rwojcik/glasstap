@@ -1,0 +1,43 @@
+id=1 vendor=0x610 model=0xa04e serial=REDACTED builtin=true main=true bounds=(0.0, 0.0, 1724.0, 1119.0) rot=0.0 mm=(301.9972368437668, 196.01792809058878) mirrorOf=0 mode=1724x1119pt 3448x2238px
+id=5 vendor=0x30ae model=0x63fd serial=0 builtin=false main=false bounds=(-1120.0, 0.0, 1120.0, 700.0) rot=0.0 mm=(299.45262708162005, 190.16042495156353) mirrorOf=0 mode=1120x700pt 2240x1400px
+   mode 800x500pt 800x500px 60.0Hz aspect=1.600
+   mode 800x600pt 1600x1200px 75.0Hz aspect=1.333
+   mode 800x600pt 800x600px 75.0Hz aspect=1.333
+   mode 800x600pt 1600x1200px 60.0Hz aspect=1.333
+   mode 800x600pt 800x600px 60.0Hz aspect=1.333
+   mode 840x525pt 1680x1050px 75.0Hz aspect=1.600
+   mode 840x525pt 1680x1050px 60.0Hz aspect=1.600
+   mode 960x540pt 1920x1080px 75.0Hz aspect=1.778
+   mode 960x540pt 1920x1080px 60.0Hz aspect=1.778
+   mode 960x540pt 1920x1080px 50.0Hz aspect=1.778
+   mode 960x600pt 1920x1200px 60.0Hz aspect=1.600
+   mode 1024x640pt 2048x1280px 60.0Hz aspect=1.600
+   mode 1024x640pt 1024x640px 60.0Hz aspect=1.600
+   mode 1024x768pt 1024x768px 75.0Hz aspect=1.333
+   mode 1024x768pt 1024x768px 60.0Hz aspect=1.333
+   mode 1120x700pt 2240x1400px 60.0Hz aspect=1.600
+   mode 1120x700pt 1120x700px 60.0Hz aspect=1.600
+   mode 1280x720pt 1280x720px 60.0Hz aspect=1.778
+   mode 1280x720pt 1280x720px 50.0Hz aspect=1.778
+   mode 1280x768pt 1280x768px 60.0Hz aspect=1.667
+   mode 1280x800pt 1280x800px 60.0Hz aspect=1.600
+   mode 1280x960pt 1280x960px 60.0Hz aspect=1.333
+   mode 1280x1024pt 1280x1024px 75.0Hz aspect=1.250
+   mode 1280x1024pt 1280x1024px 60.0Hz aspect=1.250
+   mode 1344x840pt 1344x840px 60.0Hz aspect=1.600
+   mode 1344x1008pt 1344x1008px 60.0Hz aspect=1.333
+   mode 1366x768pt 1366x768px 60.0Hz aspect=1.779
+   mode 1440x900pt 1440x900px 75.0Hz aspect=1.600
+   mode 1440x900pt 1440x900px 60.0Hz aspect=1.600
+   mode 1600x1000pt 1600x1000px 60.0Hz aspect=1.600
+   mode 1600x1200pt 1600x1200px 75.0Hz aspect=1.333
+   mode 1600x1200pt 1600x1200px 60.0Hz aspect=1.333
+   mode 1680x1050pt 1680x1050px 75.0Hz aspect=1.600
+   mode 1680x1050pt 1680x1050px 60.0Hz aspect=1.600
+   mode 1920x1080pt 1920x1080px 75.0Hz aspect=1.778
+   mode 1920x1080pt 1920x1080px 60.0Hz aspect=1.778
+   mode 1920x1080pt 1920x1080px 50.0Hz aspect=1.778
+   mode 1920x1200pt 1920x1200px 60.0Hz aspect=1.600
+   mode 2048x1280pt 2048x1280px 60.0Hz aspect=1.600
+   mode 2240x1400pt 2240x1400px 60.0Hz aspect=1.600
+id=12 vendor=0x6161706c model=0x69506164 serial=REDACTED builtin=false main=false bounds=(42.0, -1068.0, 1600.0, 1068.0) rot=0.0 mm=(217.32619994464406, 145.0652384630499) mirrorOf=0 mode=1600x1068pt 1600x1068px

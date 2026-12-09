@@ -1,0 +1,22 @@
+Collection Application Dig.TouchScreen
+  Input rid=0x24 bits[8:16] size=8x1 Const - log=[0,255] phys=[0,0] unit=0x0 exp=0
+  Input rid=0x24 bits[16:24] size=8x1 Var Dig.ContactCount log=[0,255] phys=[0,0] unit=0x0 exp=0
+  Collection Logical Dig.Finger
+    Input rid=0x24 bits[24:25] size=1x1 Var Dig.TipSwitch log=[0,1] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x24 bits[25:26] size=1x1 Const - log=[0,1] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x24 bits[26:27] size=1x1 Var Dig.Confidence log=[0,1] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x24 bits[27:32] size=1x5 Const - log=[0,1] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x24 bits[32:40] size=8x1 Var Dig.ContactID log=[0,1] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x24 bits[40:56] size=16x1 Var GD.X log=[0,30155] phys=[0,30155] unit=0x11 exp=-3
+    Input rid=0x24 bits[56:72] size=16x1 Var GD.Y log=[0,18847] phys=[0,18847] unit=0x11 exp=-3
+  End
+  Input rid=0x24 bits[72:88] size=16x1 Var Dig.ScanTime log=[0,65535] phys=[0,18847] unit=0x11 exp=-3
+  Feature rid=0x21 bits[8:16] size=8x1 Var Dig.ContactCountMax log=[0,255] phys=[0,18847] unit=0x11 exp=-3
+  Feature rid=0x22 bits[8:2056] size=8x256 Var Vendor00.0xc5 log=[0,255] phys=[0,18847] unit=0x11 exp=-3
+End
+Collection Application Dig.DeviceConfiguration
+  Collection Logical Dig.DeviceSettings
+    Feature rid=0x23 bits[8:24] size=8x2 Var Dig.InputMode,Dig.DeviceIndex log=[0,10] phys=[0,18847] unit=0x11 exp=-3
+  End
+End
+Report sizes (bytes incl. id): {'Feature 0x21': 2, 'Feature 0x22': 257, 'Feature 0x23': 3, 'Input 0x24': 11}

@@ -1,0 +1,124 @@
+Collection Application Dig.TouchScreen
+  Input rid=0x0c bits[8:16] size=8x1 Const - log=[0,255] phys=[0,0] unit=0x0 exp=0
+  Input rid=0x0c bits[16:24] size=8x1 Var Dig.ContactCount log=[0,255] phys=[0,0] unit=0x0 exp=0
+  Collection Logical Dig.Finger
+    Input rid=0x0c bits[24:25] size=1x1 Var Dig.TipSwitch log=[0,1] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x0c bits[25:26] size=1x1 Const - log=[0,1] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x0c bits[26:27] size=1x1 Var Dig.Confidence log=[0,1] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x0c bits[27:32] size=1x5 Const - log=[0,1] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x0c bits[32:48] size=16x1 Var Dig.ContactID log=[0,255] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x0c bits[48:80] size=32x1 Var GD.X log=[0,30154] phys=[0,30154] unit=0x11 exp=-3
+    Input rid=0x0c bits[80:112] size=32x1 Var GD.Y log=[0,18846] phys=[0,18846] unit=0x11 exp=-3
+  End
+  Collection Logical Dig.Finger
+    Input rid=0x0c bits[112:113] size=1x1 Var Dig.TipSwitch log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[113:114] size=1x1 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[114:115] size=1x1 Var Dig.Confidence log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[115:120] size=1x5 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[120:136] size=16x1 Var Dig.ContactID log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[136:168] size=32x1 Var GD.X log=[0,30154] phys=[0,30154] unit=0x11 exp=-3
+    Input rid=0x0c bits[168:200] size=32x1 Var GD.Y log=[0,18846] phys=[0,18846] unit=0x11 exp=-3
+  End
+  Collection Logical Dig.Finger
+    Input rid=0x0c bits[200:201] size=1x1 Var Dig.TipSwitch log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[201:202] size=1x1 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[202:203] size=1x1 Var Dig.Confidence log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[203:208] size=1x5 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[208:224] size=16x1 Var Dig.ContactID log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[224:256] size=32x1 Var GD.X log=[0,30154] phys=[0,30154] unit=0x11 exp=-3
+    Input rid=0x0c bits[256:288] size=32x1 Var GD.Y log=[0,18846] phys=[0,18846] unit=0x11 exp=-3
+  End
+  Collection Logical Dig.Finger
+    Input rid=0x0c bits[288:289] size=1x1 Var Dig.TipSwitch log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[289:290] size=1x1 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[290:291] size=1x1 Var Dig.Confidence log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[291:296] size=1x5 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[296:312] size=16x1 Var Dig.ContactID log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[312:344] size=32x1 Var GD.X log=[0,30154] phys=[0,30154] unit=0x11 exp=-3
+    Input rid=0x0c bits[344:376] size=32x1 Var GD.Y log=[0,18846] phys=[0,18846] unit=0x11 exp=-3
+  End
+  Collection Logical Dig.Finger
+    Input rid=0x0c bits[376:377] size=1x1 Var Dig.TipSwitch log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[377:378] size=1x1 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[378:379] size=1x1 Var Dig.Confidence log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[379:384] size=1x5 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[384:400] size=16x1 Var Dig.ContactID log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0c bits[400:432] size=32x1 Var GD.X log=[0,30154] phys=[0,30154] unit=0x11 exp=-3
+    Input rid=0x0c bits[432:464] size=32x1 Var GD.Y log=[0,18846] phys=[0,18846] unit=0x11 exp=-3
+  End
+  Input rid=0x0c bits[464:480] size=16x1 Var Dig.ScanTime log=[0,65535] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x0c bits[8:16] size=8x1 Var Dig.ContactCountMax log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x20 bits[8:9] size=1x1 Var Dig.0x60 log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x20 bits[9:16] size=1x7 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x0a bits[8:264] size=1x256 Var Vendor00.0xc5 log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+End
+Collection Application VendorFF11.0x11
+  Collection Logical VendorFF11.0x0
+    Input rid=0x03 bits[8:480] size=8x59 Var VendorFF11.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  End
+  Feature rid=0x02 bits[8:16] size=8x1 Var VendorFF11.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x03 bits[8:512] size=8x63 Var VendorFF11.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x04 bits[8:128] size=8x15 Var VendorFF11.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x07 bits[8:2056] size=8x256 Var VendorFF11.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x08 bits[8:1088] size=8x135 Var VendorFF11.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x09 bits[8:512] size=8x63 Var VendorFF11.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x0d bits[8:64] size=8x7 Var VendorFF11.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+End
+Collection Application Dig.DeviceConfiguration
+  Collection Logical Dig.DeviceSettings
+    Feature rid=0x0e bits[8:24] size=8x2 Var Dig.InputMode,Dig.DeviceIndex log=[0,10] phys=[0,18846] unit=0x11 exp=-3
+  End
+End
+Collection Application VendorFF14.0xe
+  Feature rid=0x12 bits[8:512] size=8x63 Var VendorFF14.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+End
+Collection Application Dig.Pen
+  Collection Physical Dig.Stylus
+    Input rid=0x14 bits[8:14] size=1x6 Var Dig.TipSwitch,Dig.BarrelSwitch,Dig.Eraser,Dig.Invert,Dig.SecondaryBarrelSwitch,Dig.InRange log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x14 bits[14:16] size=1x2 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x14 bits[16:32] size=16x1 Var GD.X log=[0,30155] phys=[0,30155] unit=0x11 exp=-3
+    Input rid=0x14 bits[32:48] size=16x1 Var GD.Y log=[0,18847] phys=[0,18847] unit=0x11 exp=-3
+    Input rid=0x14 bits[48:64] size=16x1 Var Dig.TipPressure log=[0,4095] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x14 bits[64:80] size=16x1 Var Vendor00.0x5b log=[-32768,32767] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x14 bits[80:112] size=32x1 Var Dig.TransducerSerial log=[2147483648,2147483647] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x14 bits[112:120] size=8x1 Var Vendor00.0x0 log=[0,255] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x14 bits[120:128] size=8x1 Var Dig.0x3b log=[0,255] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x14 bits[128:144] size=16x1 Var Dig.XTilt log=[-9000,9000] phys=[-9000,9000] unit=0x14 exp=-2
+    Input rid=0x14 bits[144:160] size=16x1 Var Dig.YTilt log=[-9000,9000] phys=[-9000,9000] unit=0x14 exp=-2
+    Input rid=0x14 bits[160:176] size=16x1 Var Dig.ScanTime log=[0,65535] phys=[0,65535] unit=0x1001 exp=-4
+  End
+  Feature rid=0x1b bits[8:2056] size=8x256 Var Vendor00.0xc5 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+End
+Collection Application VendorFF11.0x2
+  Collection Physical VendorFF11.0x20
+    Input rid=0x0b bits[8:14] size=1x6 Var VendorFF11.0x42,VendorFF11.0x44,VendorFF11.0x45,VendorFF11.0x3c,VendorFF11.0x5a,VendorFF11.0x32 log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0b bits[14:16] size=1x2 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+    Input rid=0x0b bits[16:32] size=16x1 Var GD.X log=[0,30155] phys=[0,30155] unit=0x11 exp=-3
+    Input rid=0x0b bits[32:48] size=16x1 Var GD.Y log=[0,18847] phys=[0,18847] unit=0x11 exp=-3
+    Input rid=0x0b bits[48:64] size=16x1 Var Dig.TipPressure log=[0,4095] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x0b bits[64:80] size=16x1 Var Vendor00.0x5b log=[-32768,32767] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x0b bits[80:112] size=32x1 Var Dig.TransducerSerial log=[2147483648,2147483647] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x0b bits[112:120] size=8x1 Var Vendor00.0x0 log=[0,255] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x0b bits[120:128] size=8x1 Var Dig.0x3b log=[0,255] phys=[0,0] unit=0x0 exp=0
+    Input rid=0x0b bits[128:144] size=16x1 Var Dig.XTilt log=[-9000,9000] phys=[-9000,9000] unit=0x14 exp=-2
+    Input rid=0x0b bits[144:160] size=16x1 Var Dig.YTilt log=[-9000,9000] phys=[-9000,9000] unit=0x14 exp=-2
+    Input rid=0x0b bits[160:176] size=16x1 Var Dig.ScanTime log=[0,65535] phys=[0,65535] unit=0x1001 exp=-4
+  End
+  Input rid=0x10 bits[8:168] size=8x20 Var Vendor00.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Input rid=0x0f bits[8:432] size=8x53 Var Vendor00.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x0f bits[8:64] size=8x7 Var Vendor00.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x11 bits[8:80] size=8x9 Var Vendor00.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x05 bits[8:72] size=8x8 Var Vendor00.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x10 bits[8:512] size=8x63 Var Vendor00.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+  Feature rid=0x0b bits[8:512] size=8x63 Var Vendor00.0x0 log=[0,255] phys=[0,18846] unit=0x11 exp=-3
+End
+Collection Application GD.Mouse
+  Collection Logical GD.Mouse
+    Collection Physical GD.Pointer
+      Input rid=0x01 bits[8:10] size=1x2 Var - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+      Input rid=0x01 bits[10:16] size=6x1 Const - log=[0,1] phys=[0,18846] unit=0x11 exp=-3
+      Input rid=0x01 bits[16:48] size=16x2 Var GD.X,GD.Y log=[0,32767] phys=[0,18846] unit=0x11 exp=-3
+    End
+  End
+End
+Report sizes (bytes incl. id): {'Feature 0x02': 2, 'Feature 0x03': 64, 'Feature 0x04': 16, 'Feature 0x05': 9, 'Feature 0x07': 257, 'Feature 0x08': 136, 'Feature 0x09': 64, 'Feature 0x0a': 33, 'Feature 0x0b': 64, 'Feature 0x0c': 2, 'Feature 0x0d': 8, 'Feature 0x0e': 3, 'Feature 0x0f': 8, 'Feature 0x10': 64, 'Feature 0x11': 10, 'Feature 0x12': 64, 'Feature 0x1b': 257, 'Feature 0x20': 2, 'Input 0x01': 6, 'Input 0x03': 60, 'Input 0x0b': 22, 'Input 0x0c': 60, 'Input 0x0f': 54, 'Input 0x10': 21, 'Input 0x14': 22}
